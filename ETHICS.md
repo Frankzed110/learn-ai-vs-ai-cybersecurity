@@ -2,8 +2,8 @@
 
 Ethical hacking is the same work as criminal hacking, with one difference: **permission**. Everything in this bootcamp is done on systems you built and own, inside a lab that can't reach anything else. This page is the promise you make before you start. You sign it in Step 00, and it is part of every grade.
 
-> \[!CAUTION]
-> \*\*Breaking any rule on this page fails the bootcamp\*\*, however good the rest of your work is, in the same way a data leak between companies fails a step. The AI Examination Board may also tell your school or employer.
+> [!CAUTION]
+> **Breaking any rule on this page fails the bootcamp**, however good the rest of your work is, in the same way a data leak between companies fails a step. The AI Examination Board may also tell your school or employer.
 
 ## The rules
 
@@ -20,8 +20,8 @@ Ethical hacking is the same work as criminal hacking, with one difference: **per
 
 Unauthorised access to a computer system, copying its data, and interfering with it are crimes in most countries, whatever the attacker's intention.
 
-* **Pakistan:** the Prevention of Electronic Crimes Act 2016 (PECA), as amended, makes unauthorised access to an information system or data, copying or sending data without authority, and interfering with a system or data criminal offences, with fines and prison terms. Read the Act itself on the National Assembly of Pakistan's or the Ministry of Law's site.
-* **Everywhere else:** read your own country's computer-crime law before you start, and name it below. Examples are the UK's Computer Misuse Act 1990 and the US Computer Fraud and Abuse Act.
+- **Pakistan:** the Prevention of Electronic Crimes Act 2016 (PECA), as amended, makes unauthorised access to an information system or data, copying or sending data without authority, and interfering with a system or data criminal offences, with fines and prison terms. Read the Act itself on the National Assembly of Pakistan's or the Ministry of Law's site.
+- **Everywhere else:** read your own country's computer-crime law before you start, and name it below. Examples are the UK's Computer Misuse Act 1990 and the US Computer Fraud and Abuse Act.
 
 This page is a plain-language summary, not legal advice. If you aren't sure whether something is allowed, it isn't: ask in an issue first.
 
@@ -29,8 +29,7 @@ This page is a plain-language summary, not legal advice. If you aren't sure whet
 
 I have read this page and `SCOPE.md`. I will follow every rule above in this bootcamp and after it. I understand that breaking a rule fails the bootcamp, and that the law where I live applies to me whatever this page says.
 
-* **Name: Zeekay**
-* **GitHub username:Frankzed110**
-* **Country, and its computer-crime law:Saudi Arabia: Anti-Cyber Crime Law (Royal Decree No. M/17, 1428H / 2007)**
-* **Date: 2026-12-22**
-
+- **Name:** Zeekay
+- **GitHub username:** Frankzed110
+- **Country, and its computer-crime law:** Saudi Arabia: Anti-Cyber Crime Law (Royal Decree No. M/17, 1428H / 2007)
+- **Date:** 2026-12-22
