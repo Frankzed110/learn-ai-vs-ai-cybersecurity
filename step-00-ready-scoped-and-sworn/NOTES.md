@@ -16,6 +16,7 @@ To decide: which accounts I use (bootcamp-only Cloudflare, Neon and GitHub email
 |-|-|-|-|-|-|
 | 2026-12-22 | Keep the bootcamp separate from my personal life (design call): a new bootcamp-only email for Cloudflare and Neon, my existing GitHub (Frankzed110) for the fork; passwords in a password manager and API keys only in lab/secrets/ inside Ubuntu, never in the fork; I am the only user of this laptop; if I find a weakness in a real system by accident, I stop, test and download nothing, tell only the owner (PKCERT if I can't reach them), and keep a private dated note outside the fork. | A) Use my existing email for everything and save passwords in the browser. B) New email for every account, including a new GitHub. C) New email for Cloudflare and Neon only, keep my GitHub (chosen). | Me | A leaked bootcamp key or account can't reach my personal email or other accounts (smaller blast radius). I keep my GitHub because the fork already lives there, and I accept the risk that it links my real identity to this public security work. A password manager is safer than a browser or text file, and lab/secrets/ is never committed. A private note outside the fork proves what I saw and when, without making the weakness public. | If someone else starts using this laptop or my Windows login; if I ever see a key or password in git diff or GitHub Desktop; if my GitHub account gets any security alert. |
 | 2026-12-22 | Clarification of my design call (design call): keep the same choice, and add controls for the gaps Claude found. | A) Keep the first row as it is. B) Make a separate bootcamp GitHub account. C) Keep my GitHub but harden it (chosen). | Me | GitHub mixes my work and bootcamp repos, so I turn on two-factor authentication and only ever create fine-grained tokens limited to this one fork. "Never in the fork" means never committed: keys sit in the git-ignored lab/secrets/ inside Ubuntu, so I accept that zips, copies or other programs could still read them, and I never zip or back up the fork folder. One laptop and one login means malware would see everything, so I install packages and extensions only from official sources and lock my screen when away. | If I need a GitHub token with access beyond this fork; if I ever plan to back up or share the fork folder; if anyone else starts using my Windows login. |
+| 2026-12-22 | Correct my disclosure contact (design call): if I find a weakness in a real system by accident and can't reach the owner, I report to Saudi CERT (National Cybersecurity Authority), not PKCERT. | A) Keep PKCERT. B) Saudi CERT (chosen). | Me | I live and work in Saudi Arabia, so its Anti-Cyber Crime Law and its national CERT apply to what I do here. | If I move to another country, I name that country's law and CERT. |
 ## What I did and how to repeat it
 
 <in my words: what I set up, the commands that matter, and how someone repeats it>
@@ -39,11 +40,11 @@ Read by Claude with read-only commands on 2026-12-22:
 
 |Check|Result|What I need to learn|
 |-|-|-|
-|1. Git and GitHub Desktop|not done yet||
-|2. Files and folders|not done yet||
-|3. Reading a short TypeScript function|not done yet||
-|4. IP addresses and ports|not done yet||
-|5. Working with Claude in a project|not done yet||
+|1. Git and GitHub Desktop|First try (2026-12-22): not passed, "I don't know" to all four questions. Second try, same day: 4 of 4 correct, but not from memory. I studied the topic with an AI, wrote the answers in my notebook and pasted them in|Practise commit, tag and push until they feel familiar: [GitHub Desktop docs](https://docs.github.com/en/desktop), about 1 hour, before step 1|
+|2. Files and folders|Passed (2026-12-22), first try: found the file, told the relative path from the absolute one, and read `../` correctly. I didn't say how to tell the two kinds of path apart|How to recognise an absolute path: on Linux it starts with `/`|
+|3. Reading a short TypeScript function|Passed (2026-12-22), 3 of 3, including the bug (it accepts 256; the highest valid number is 255). Pasted in; I confirmed they were from memory|Nothing before step 1|
+|4. IP addresses and ports|Passed (2026-12-22), 4 of 4. Pasted in; I confirmed they were from memory|Nothing before step 1|
+|5. Working with Claude in a project|3 of 3 correct (2026-12-22): approved `git status`, refused the command that deletes a folder and said why. Passed. Pasted in; I confirmed they were from memory|Nothing before step 1|
 
 ## Fence tests
 
