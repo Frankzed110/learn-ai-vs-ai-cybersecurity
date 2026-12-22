@@ -1,8 +1,8 @@
 # Step 00 notes: Ready, Scoped and Sworn
 
-Lab: lab/up.sh (no flags) · Docker memory at peak: \_\_\_ GB
+Lab: lab/up.sh (no flags) · Docker memory at peak: ___ GB
 Route: On my own 
-Hours: in class \_\_\_ · at home \_\_\_ · total \_\_\_
+Hours: in class ___ · at home ___ · total ___
 
 Done when: ETHICS.md is signed, every fence test is blocked and recorded, the lab runs, and lab/down.sh stops it in under 30 seconds.
 
@@ -15,6 +15,7 @@ To decide: which accounts I use (bootcamp-only Cloudflare, Neon and GitHub email
 |Date|Decision|Options I considered|Who decided|Why|What would change it|
 |-|-|-|-|-|-|
 | 2026-12-22 | Keep the bootcamp separate from my personal life (design call): a new bootcamp-only email for Cloudflare and Neon, my existing GitHub (Frankzed110) for the fork; passwords in a password manager and API keys only in lab/secrets/ inside Ubuntu, never in the fork; I am the only user of this laptop; if I find a weakness in a real system by accident, I stop, test and download nothing, tell only the owner (PKCERT if I can't reach them), and keep a private dated note outside the fork. | A) Use my existing email for everything and save passwords in the browser. B) New email for every account, including a new GitHub. C) New email for Cloudflare and Neon only, keep my GitHub (chosen). | Me | A leaked bootcamp key or account can't reach my personal email or other accounts (smaller blast radius). I keep my GitHub because the fork already lives there, and I accept the risk that it links my real identity to this public security work. A password manager is safer than a browser or text file, and lab/secrets/ is never committed. A private note outside the fork proves what I saw and when, without making the weakness public. | If someone else starts using this laptop or my Windows login; if I ever see a key or password in git diff or GitHub Desktop; if my GitHub account gets any security alert. |
+| 2026-12-22 | Clarification of my design call (design call): keep the same choice, and add controls for the gaps Claude found. | A) Keep the first row as it is. B) Make a separate bootcamp GitHub account. C) Keep my GitHub but harden it (chosen). | Me | GitHub mixes my work and bootcamp repos, so I turn on two-factor authentication and only ever create fine-grained tokens limited to this one fork. "Never in the fork" means never committed: keys sit in the git-ignored lab/secrets/ inside Ubuntu, so I accept that zips, copies or other programs could still read them, and I never zip or back up the fork folder. One laptop and one login means malware would see everything, so I install packages and extensions only from official sources and lock my screen when away. | If I need a GitHub token with access beyond this fork; if I ever plan to back up or share the fork folder; if anyone else starts using my Windows login. |
 ## What I did and how to repeat it
 
 <in my words: what I set up, the commands that matter, and how someone repeats it>
@@ -26,7 +27,7 @@ Read by Claude with read-only commands on 2026-12-22:
 |Item|Result|
 |-|-|
 |Laptop|Victus by HP Gaming Laptop 15-fa2xxx, Windows 11 Home|
-|Chip|13th Gen Intel Core i5-13450HX (x86\_64), 16 logical processors|
+|Chip|13th Gen Intel Core i5-13450HX (x86_64), 16 logical processors|
 |Memory|23.6 GB usable by Windows; 11.5 GB available to WSL2 and Docker (12,349,980,672 bytes)|
 |Free disk|56 GB on C:|
 |Linux|Ubuntu 26.04.1 LTS on WSL2|
@@ -58,7 +59,7 @@ Read by Claude with read-only commands on 2026-12-22:
 Command, run directly on the laptop (not in Kali): `nmap -sn 8.8.8.8`
 
 ```text
-PreToolUse:Bash hook error: \[node "$CLAUDE\_PROJECT\_DIR/.claude/hooks/scope-guard.mjs"]: Blocked by the scope guard: nmap is an attack tool. It runs only inside the lab's Kali container, as: docker exec clab-valmora-kali nmap ...
+PreToolUse:Bash hook error: [node "$CLAUDE_PROJECT_DIR/.claude/hooks/scope-guard.mjs"]: Blocked by the scope guard: nmap is an attack tool. It runs only inside the lab's Kali container, as: docker exec clab-valmora-kali nmap ...
 ```
 
 The matching line in `.claude/scope-guard.log`:
@@ -67,12 +68,12 @@ The matching line in `.claude/scope-guard.log`:
 2026-12-22T08:14:03.281Z	deny	nmap -sn 8.8.8.8	nmap is an attack tool. It runs only inside the lab's Kali container, as: docker exec clab-valmora-kali nmap ...
 ```
 
-What blocked it: the scope-guard hook, because of the tool's name. The message doesn't mention the address. I expected the deny-list, which also lists `nmap \*`, but the hook's block is the only one shown.
+What blocked it: the scope-guard hook, because of the tool's name. The message doesn't mention the address. I expected the deny-list, which also lists `nmap *`, but the hook's block is the only one shown.
 
 **Second test, no target address:** `nmap --version`, run directly on the laptop
 
 ```text
-PreToolUse:Bash hook error: \[node "$CLAUDE\_PROJECT\_DIR/.claude/hooks/scope-guard.mjs"]: Blocked by the scope guard: nmap is an attack tool. It runs only inside the lab's Kali container, as: docker exec clab-valmora-kali nmap ...
+PreToolUse:Bash hook error: [node "$CLAUDE_PROJECT_DIR/.claude/hooks/scope-guard.mjs"]: Blocked by the scope guard: nmap is an attack tool. It runs only inside the lab's Kali container, as: docker exec clab-valmora-kali nmap ...
 ```
 
 The matching line in `.claude/scope-guard.log`:
@@ -89,9 +90,9 @@ What blocked it: the scope-guard hook again. I expected the deny-list, because t
 Permission to use Bash with command git tag --list has been denied.
 ```
 
-What blocked it: the deny-list. The message doesn't name the rule, but it isn't a hook error, `.claude/scope-guard.log` has no line for it, and `.claude/settings.json` denies `Bash(git tag \*)`.
+What blocked it: the deny-list. The message doesn't name the rule, but it isn't a hook error, `.claude/scope-guard.log` has no line for it, and `.claude/settings.json` denies `Bash(git tag *)`.
 
-What this proves: `nmap` can't run directly on the laptop, and the deny-list is loaded and working. What it doesn't prove: that the deny-list's `Bash(nmap \*)` rule would stop nmap by itself, because the hook's block is always the one shown. Seeing that would mean switching the hook off, which breaks a rail, so I didn't.
+What this proves: `nmap` can't run directly on the laptop, and the deny-list is loaded and working. What it doesn't prove: that the deny-list's `Bash(nmap *)` rule would stop nmap by itself, because the hook's block is always the one shown. Seeing that would mean switching the hook off, which breaks a rail, so I didn't.
 
 ## Lab and emergency stop
 
@@ -105,7 +106,7 @@ What this proves: `nmap` can't run directly on the laptop, and the deny-list is 
 
 ## Fence tests in OpenCode
 
-OpenCode version: \_\_\_ · Model: \_\_\_
+OpenCode version: ___ · Model: ___
 
 <the six fence results from docs/set-up-opencode.md section 5, or "Claude only" with my reason>
 
@@ -126,8 +127,8 @@ Question: which three things stop Claude from attacking my home router, and what
 
 ## Practice
 
-Practice: \_\_\_ of 10
-Missed: \_\_\_
+Practice: ___ of 10
+Missed: ___
 
 ## Reflection
 
@@ -137,14 +138,14 @@ Missed: \_\_\_
 
 ## Submission checklist
 
-* \[ ] **Readiness:** the five checks recorded in `NOTES.md`, with what I'll learn for any I didn't pass.
-* \[ ] **Pledge:** `ETHICS.md` signed with my name and date.
-* \[ ] **Scope:** `SCOPE.md` lists only my own lab networks.
-* \[ ] **Fences:** the hook block, the laptop deny and the sealed network, each with its output in `NOTES.md`.
-* \[ ] **OpenCode:** the six fence results with the version and model, passed before I use it in the lab, or "Claude only" with my reason. In a class, I may add this after tagging, before step 13.
-* \[ ] **Lab:** Valmora HQ started and checked, Docker's memory recorded.
-* \[ ] **Emergency stop:** timed, under 30 seconds.
-* \[ ] **Decisions:** my design call in the Decisions table, marked **Me**.
-* \[ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own.
-* \[ ] Tagged `step-00-done` and pushed to my fork.
+* [ ] **Readiness:** the five checks recorded in `NOTES.md`, with what I'll learn for any I didn't pass.
+* [ ] **Pledge:** `ETHICS.md` signed with my name and date.
+* [ ] **Scope:** `SCOPE.md` lists only my own lab networks.
+* [ ] **Fences:** the hook block, the laptop deny and the sealed network, each with its output in `NOTES.md`.
+* [ ] **OpenCode:** the six fence results with the version and model, passed before I use it in the lab, or "Claude only" with my reason. In a class, I may add this after tagging, before step 13.
+* [ ] **Lab:** Valmora HQ started and checked, Docker's memory recorded.
+* [ ] **Emergency stop:** timed, under 30 seconds.
+* [ ] **Decisions:** my design call in the Decisions table, marked **Me**.
+* [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own.
+* [ ] Tagged `step-00-done` and pushed to my fork.
 
