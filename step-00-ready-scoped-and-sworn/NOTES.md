@@ -100,7 +100,7 @@ What this proves: `nmap` can't run directly on the laptop, and the deny-list is 
 |Check|Result|
 |-|-|
 |Every node running (`lab/status.sh`)|not done yet|
-|Docker's memory: limit and in use|not done yet|
+|Docker's memory: limit and in use|Limit: 11.5 GB (12,349,980,672 bytes), above the 8 GB the guide asks for; no `.wslconfig` needed. In use with the lab running: not measured yet|
 |`lab/down.sh` time (must be under 30 seconds)|not done yet|
 |Nothing left running after the stop|not done yet|
 |`lab/up.sh` restart time, and lab checked again|not done yet|
